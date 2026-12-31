@@ -1,0 +1,114 @@
+CREATE DATABASE Amzone;
+USE Amzone;
+
+CREATE TABLE Category (
+    id VARCHAR(50),
+    name VARCHAR(100)
+);
+
+CREATE TABLE Product (
+    id VARCHAR(50),
+    name VARCHAR(100),
+    price DOUBLE,
+    categoryID VARCHAR(50)
+);
+
+CREATE TABLE Merchant (
+    id VARCHAR(50),
+    name VARCHAR(100)
+);
+
+
+CREATE TABLE MerchantStock (
+    id VARCHAR(50),
+    productid VARCHAR(50),
+    merchantid VARCHAR(50),
+    stock INT
+);
+
+ALTER TABLE Category
+ADD PRIMARY KEY (id);
+
+ALTER TABLE Category
+ADD CHECK (CHAR_LENGTH(id) > 0);
+
+ALTER TABLE Category
+MODIFY name VARCHAR(100) NOT NULL;
+
+ALTER TABLE Category
+ADD CHECK (CHAR_LENGTH(name) > 3);
+
+ALTER TABLE Product
+ADD PRIMARY KEY (id);
+
+ALTER TABLE Product
+ADD CHECK (CHAR_LENGTH(id) > 0);
+
+ALTER TABLE Product
+MODIFY name VARCHAR(100) NOT NULL;
+
+ALTER TABLE Product
+ADD CHECK (CHAR_LENGTH(name) > 3);
+
+ALTER TABLE Product
+MODIFY price DOUBLE NOT NULL;
+
+ALTER TABLE Product
+ADD CHECK (price > 0);
+
+ALTER TABLE Product
+MODIFY categoryID VARCHAR(50) NOT NULL;
+
+ALTER TABLE Product
+ADD CHECK (CHAR_LENGTH(categoryID) > 0);
+
+ALTER TABLE Merchant
+ADD PRIMARY KEY (id);
+
+ALTER TABLE Merchant
+ADD CHECK (CHAR_LENGTH(id) > 0);
+
+ALTER TABLE Merchant
+MODIFY name VARCHAR(100) NOT NULL;
+
+ALTER TABLE Merchant
+ADD CHECK (CHAR_LENGTH(name) > 3);
+
+ALTER TABLE MerchantStock
+ADD PRIMARY KEY (id);
+
+ALTER TABLE MerchantStock
+ADD CHECK (CHAR_LENGTH(id) > 0);
+
+ALTER TABLE MerchantStock
+MODIFY productid VARCHAR(50) NOT NULL;
+
+ALTER TABLE MerchantStock
+ADD CHECK (CHAR_LENGTH(productid) > 0);
+
+ALTER TABLE MerchantStock
+MODIFY merchantid VARCHAR(50) NOT NULL;
+
+ALTER TABLE MerchantStock
+ADD CHECK (CHAR_LENGTH(merchantid) > 0);
+
+ALTER TABLE MerchantStock
+MODIFY stock INT NOT NULL;
+
+ALTER TABLE MerchantStock
+ADD CHECK (stock > 10);زم
+
+ALTER TABLE Product
+ADD FOREIGN KEY (categoryID)
+REFERENCES Category(id);
+
+ALTER TABLE MerchantStock
+ADD FOREIGN KEY (productid)
+REFERENCES Product(id);
+
+ALTER TABLE MerchantStock
+ADD FOREIGN KEY (merchantid)
+REFERENCES Merchant(id);
+
+
+
